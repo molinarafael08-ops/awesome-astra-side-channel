@@ -38,7 +38,7 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 笔尖和纸都不入镜。模型能看到的只有手和笔杆上半截,通常还有声音。
 
-- ✅ **靠手部动作和笔尖摩擦声猜字**。Saad([@saad_im5](https://x.com/saad_im5/status/2131861614479769869)),12 月 12 日。最早广泛传播的视频之一。他说模型完整还原了他写的内容,连大小写都对。帖子里没有展示原文和模型的原始输出。
+- ⚠️ **靠手部动作和笔尖摩擦声猜字**。Saad([@saad_im5](https://x.com/saad_im5/status/2131861614479769869)),12 月 12 日。最早广泛传播的视频之一。他说模型完整还原了他写的内容,连大小写都对。帖子里没有展示原文和模型的原始输出,据[什么值得买](https://post.m.smzdm.com/p/arzlk3dz/)后续报道,他在同段视频上做过消声对照:有声音时 5 个词全对,去掉声音后只对 1 个,而原帖后来删去了这段说明。
 - ✅ **"Hello World"**。Kai([@hqmank](https://x.com/hqmank/status/2131982229488492833)),12 月 13 日。镜头里只有手和笔的上半截,Astra 答出 "Hello World",两个大写字母都对。写的是短句,字大、写得慢。
 - 🎬 **中文复现**。WangBooth 王布斯([@_wangbooth](https://x.com/_wangbooth/status/2131750398017012027)),12 月 12 日。写了几个字,称靠声音和笔杆运动轨迹复现成功。
 - 🎬 **字母和图画**。Piotr Skalski([@skalskip92](https://x.com/skalskip92/status/2132156440534270400)),12 月 13 日。从手和笔的动作推断出写的字和画的图。只是演示,没有准确率。报道:[Tablet News](https://tablet-news.com/gpt-6-3-astra-tests-suggest-hand-movements-can-reveal-writing-outside-a-video-frame/)。
@@ -59,6 +59,9 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 - ⚠️ **跨模型手写对比与质疑**。dycsrl([B 站](https://www.bilibili.com/video/BV1r5CyzXEH4/)),12 月 13 日。用潦草手写体写「我爱中国」做极限测试。称 Astra 在最高档位花了 1.5 小时才认出第一行,而 Gemini 也能复现,本地 Qwen4 35B 只错一个字。
 - ❌ **又一次完整失手**。七际_Sun([B 站](https://www.bilibili.com/video/BV1cQCQzrEsD/)),12 月 14 日。遮挡笔尖和字迹后,Astra 没能猜出所写内容。
 - ⚠️ **V2EX 网友跨模型实测备注**。idigger([V2EX](https://www.v2ex.com/t/1264589)),12 月 14 日。在讨论笔尖识别的帖子里留言称自己实测 Claude Opus 5.5 做到了而 GPT-6.3 Astra 没做到,未附原视频和提示词日志。
+- 🎬 **8 秒英文写字视频**。曹一凡同学([B 站](https://www.bilibili.com/video/BV15DCCzgEzA/)),12 月 13 日。纸面和笔尖都在镜头外,只给 8 秒视频、半截笔杆和摩擦声。
+- 🎬 **看笔帽轨迹猜孩子手写字(13 分钟)**。木妈([小红书](https://www.xiaohongshu.com/explore/6b2002d6000000000901985d),见[什么值得买](https://post.m.smzdm.com/p/ae6o6053/)),12 月。拍孩子写字,只露笔帽轨迹和声音,Astra 推理 13 分钟后给出答案。
+- ⚠️ **笔杆黑线充当追踪锚点**。小红书博主([小红书](https://www.xiaohongshu.com/explore/6b215172000000001402385b),见[什么值得买](https://post.m.smzdm.com/p/a4q68x77/)),12 月。手挡住了笔尖,但作者复盘时发现笔杆上的两条黑线没遮住,相当于给模型留了参照物。
 
 分析:[Pasquale Pillitteri:测试与局限](https://pasqualepillitteri.it/en/news/43025/gpt-6-3-astra-reads-pen-handwriting-video-tests) · [36 氪谈这波热潮](https://eu.36kr.com/en/p/4112906624321026)
 
@@ -74,10 +77,13 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 - ⚠️ **23 秒打字录音,录音公开**。menzi11([my-keyboard-snitched](https://github.com/menzi11/my-keyboard-snitched)),讨论见[知乎问题](https://www.zhihu.com/question/2115855807636160853)。WAV 文件和提示词都在仓库里,谁都可以自己盲测一遍。知乎回答里[有人称](https://www.zhihu.com/question/2115855807636160853/answer/2116114462168069257) Astra 猜出了古诗而 GLM 5.4 Max 跑了 47 分钟没猜中(后来的 DeepSeek 回答引用了网上讨论,不算盲测),也有[另一位答主](https://www.zhihu.com/question/2115855807636160853/answer/2116341137623495608)用自己的非古诗录音在 Ultra 模式下连字数都没猜对。
 - ⚠️ **换首诗听键声**。马娟([linux.do](https://linux.do/t/topic/3365373)),12 月,称 Astra 猜中了《静夜思》,而一位[读者](https://linux.do/t/topic/3365373/9)反馈《定风波》被错认成《水调歌头》(未指明型号)。
 - 🎬 **48 秒手机录键盘声,包含两次删除**。程序员阿江-Relakkes([B 站](https://www.bilibili.com/video/BV1juUGzvEvh/)),12 月 16 日。48 秒打字录音,最后屏幕上只剩三个感叹号。模型猜出了中间两轮退格删除,但标点和大小写有误差。
+- ⚠️ **机械键盘录音与绕过安全护栏**。李楠([IT之家](https://www.ithome.com/1/043/143.htm)),12 月 16 日,及与`@第欧根尼`的联合复测(见[什么值得买](https://post.m.smzdm.com/p/arzlk3dz/))。纯机械键盘打字录音测试中,Astra 仅在第一句漏了"今天"二字并补了缺失标点。据报道,第一轮在提示词里直接说明侧信道原理时触发护栏被拒,第二轮不提攻击原理、连续沟通约 6 分钟后绕过限制并高准确率还原。
+- ⚠️ **给提示词与不给提示词的打字对比**。琪猫猫来了全秒了([B 站](https://www.bilibili.com/video/BV19pCQzhE14/)),12 月 14 日。用 GPT-6.3 Astra Max 测键盘录音;作者坦白前两句给了输入内容提示,第三句没给提示但可能沿用了上下文惯性。
+- 📊 **从 Astra 蒸馏出的开源声学解码工具**。[rocketeee/acoustic-keystroke-decoder](https://github.com/rocketeee/acoustic-keystroke-decoder),12 月。可移植 Agent 技能包与 CLI,在 106 键中文拼音录音上对比了 15 种信号特征(原始 20–20 kHz 无窗瞬态波形严格跨块 Top-1 达 84.7%、Top-3 93.9%,而 Log-Mel 仅 40.8%),并通过了 76 键防背诵陷阱盲测(Top-1 86.1%,整句汉字与标点 100% 还原)。
 
 ## 手机密码
 
-- 📊 **五段视频,屏幕完全遮住**。Intelligence(原 DesignArena,[@Intelligence_ai](https://x.com/Intelligence_ai/status/2132995321836052915)、[John Fish](https://x.com/thejohnfish/status/2133030532489646195)),12 月 16 日。5 段里有 4 段,正确密码出现在 Astra 的前十次猜测中。Gemini 4 Neon 是 5 中 1。Claude Opus 5.5 五段全部拒绝。样本只有五段,十次内猜中就算成功,测试方法没有公开,视频是否带声音也不清楚。报道:[Android Authority](https://www.androidauthority.com/viral-gpt-6-3-astra-type-guess-phone-password-3747103/) · [TokenPost](https://www.tokenpost.com/news/technology/76281) · [Clash Report](https://clashreport.com/world/articles/viral-tests-claim-openai-s-gpt-6-3-astra-can-guess-phone-pins-from-video-oydr88nkjd)
+- 📊 **五段视频,屏幕完全遮住**。Intelligence(原 DesignArena,[@Intelligence_ai](https://x.com/Intelligence_ai/status/2132995321836052915)、[John Fish](https://x.com/thejohnfish/status/2133030532489646195)),12 月 16 日。5 段里有 4 段,正确密码出现在 Astra 的前十次猜测中(分别在第 1、3、4、8 次猜中)。Gemini 4 Neon 是 5 中 1。Claude Opus 5.5 五段全部拒绝。样本只有五段,十次内猜中就算成功,测试方法没有公开,视频是否带声音也不清楚。报道:[Android Authority](https://www.androidauthority.com/viral-gpt-6-3-astra-type-guess-phone-password-3747103/) · [TokenPost](https://www.tokenpost.com/news/technology/76281) · [MLQ.ai](https://mlq.ai/news/openais-gpt-63-astra-guesses-4-of-5-obscured-phone-pins-from-video-in-small-test/) · [CyberSecurityNews](https://cybersecuritynews.com/gpt-6-3-astra-guess-your-phone-pin/) · [Clash Report](https://clashreport.com/world/articles/viral-tests-claim-openai-s-gpt-6-3-astra-can-guess-phone-pins-from-video-oydr88nkjd)
 
 ## 读唇
 
@@ -86,7 +92,7 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 - 📊 **拿自己的播客片段做盲测**。Alex Volkov(ThursdAI),12 月 16 日。52 秒视频去掉音轨,共 184 个词。不给工具时模型只对了 15 个词,8.2%。给了工具之后,它自己找了四个开源读唇模型并行跑再综合,达到 71.7%。报道:[TokenPost](https://www.tokenpost.com/news/technology/76517) · [MarsBit](https://news.marsbit.co/flash/20261216175115218873.html)
 - 🎬 **90 个字猜中 40 个**。歸藏([@op7418](https://x.com/op7418/status/2132015279509328183)),12 月 13 日。他的原话是:可以读,但成功率不高,调用了工具。
 - ⚠️ **步行者队场边情侣**。Alex([@alexmichael](https://x.com/alexmichael/status/2132910727107080670)),12 月 15 日。称模型从无声画面里还原出了完整对话。这对情侣此前已经对媒体讲过聊了什么,所以分不清模型的输出是读出来的还是网上本来就有的。
-- 🎬 **让模型自己写读唇工具,读詹姆斯的视频**。Kris Kay([@thekriskay](https://x.com/thekriskay/status/2132498722500083835)),12 月 14 日。让 Astra 写了个读唇工具,拿一段著名的詹姆斯视频来试。没有标准答案可以对照。
+- ⚠️ **让模型自己写读唇工具,读詹姆斯的视频**。Kris Kay([@thekriskay](https://x.com/thekriskay/status/2132498722500083835)),12 月 14 日。让 Astra 写了个读唇工具,拿一段 2024 年著名的詹姆斯场边视频来试。[ITavisen](https://itavisen.no/2026/12/16/ai-avslorer-pin-koder-passord-personvern/) 和 [Read My Lips AI](https://www.youtube.com/watch?v=6lnYL2c4Kb0) 指出该片段早在 2024 年就被全网唇语解读并广为传播,不给上下文提示做严格盲测时几乎无效。
 - ⚠️ **自称无声读唇 100% 准确,后撤回**。Caleb Eom([@calebfoundry](https://x.com/calebfoundry/status/2132211633027961219)),12 月 13 日。最初声称无声视频读唇准确率 100%。被加社区注释后,他在 12 月 14 日[澄清](https://x.com/calebfoundry/status/2132503593827627151)转录文本其实来自另一套语音转录服务,Astra 只负责搭建脚手架和后期润色。解析:[差生数码](https://www.youtube.com/watch?v=Vxv6zkmdtyc)。
 - 🎬 **静音电影片段的中文方言读唇**。梅干菜烧饼不加肉([B 站](https://www.bilibili.com/video/BV1zjUuzAE9D/)),12 月 15 日。去掉电影名场面音轨,称还原了中文台词并合成了方言配音。经典影视桥段存在较强的记忆与语境先验。其他 B 站尝试:[沧溟客-](https://www.bilibili.com/video/BV1JLm2zvEm7/)(12 月 16 日)、[白毛钢板萝莉大王](https://www.bilibili.com/video/BV1MVUKzBEaa/)(12 月 15 日,作者注明属于主观推算)。
 
@@ -146,12 +152,18 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 - [Tech Times UK 谈眼球反光测试](https://www.techtimes.co.uk/tests-challenge-gpt-63-astra-password-eye-reflections-1811161),含 Alexander Biryukov 复现失败的记录
 - [Ievgen Kovalevskyi:防备镜头外笔杆、键声与眼球追踪](https://ikovalevskyi.com/en/blog/gpt-6-3-astra-privacy-keystrokes-pen-eye-protection)
 - [ExplainX 核查 Reddit 打字视频(声称 vs. 核实)](https://explainx.ai/blog/gpt-6-3-astra-reads-typing-from-phone-video-reddit-test-audio-claimed-vs-verified-december-2026)
+- [Schneier on Security: AI 从音频恢复打字内容](https://www.schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html)
+- [ITavisen(挪威文):密码、打字与詹姆斯读唇测试的局限](https://itavisen.no/2026/12/16/ai-avslorer-pin-koder-passord-personvern/)
+- [Chetan Pujari:GPT-6.3 Astra 能从普通视频里挖出什么](https://chetanpujari.substack.com/p/what-gpt-63-astra-can-pick-up-from)
+- [动区动趋 BlockTempo(繁体中文)谈眼球反光读密码争议](https://www.blocktempo.com/gpt-astra-eye-reflection-password-risk-crypto/)
+- [ETtoday(繁体中文)报道碎纸复原实测](https://ai.ettoday.net/news/3289903)
+- [新浪新闻:会议软件与操作系统会针对听音辨字推出防护吗](https://k.sina.cn/article_7879848900_1d5acf3c406803e1an.html)
 - [Clash Report 综述](https://clashreport.com/world/articles/viral-tests-claim-openai-s-gpt-6-3-astra-can-guess-phone-pins-from-video-oydr88nkjd):密码、打字、读唇
 - [Tablet News 谈手写测试](https://tablet-news.com/gpt-6-3-astra-tests-suggest-hand-movements-can-reveal-writing-outside-a-video-frame/)
 - [KOCPC 拆解](https://en.kocpc.com.tw/archives/29371):笔杆、骰子、瞳孔反光([中文后续拆解](https://www.kocpc.com.tw/archives/707409))
 - [BlockBeats 谈微信马赛克穷举还原](https://www.theblockbeats.info/flash/383098)
 - [第一财经记者笔杆实测与 3D 案例盘点](https://www.yicai.com/news/103484142.html)
-- [什么值得买:笔杆猜字热潮与"抽卡"质疑](https://post.m.smzdm.com/p/am9o23gv/)
+- [什么值得买:笔杆猜字热潮与"抽卡"质疑](https://post.m.smzdm.com/p/am9o23gv/) · [哪些情况真不准](https://post.m.smzdm.com/p/arzlk3dz/) · [技术拆解](https://post.m.smzdm.com/p/a4q68x77/) · [真假核验](https://post.m.smzdm.com/p/ae6o6053/)
 - [癫の仁视频核查:拆解 Astra 爆款"神迹"(B 站)](https://www.bilibili.com/video/BV14Fm2z1E83/)
 - [Wisely Chen(繁体中文)](https://ai-coding.wiselychen.com/gpt-6-3-astra-multimodal-side-channel-enterprise-opsec/):对办公室安全意味着什么
 - [EconoTimes 谈读唇盲测](https://econotimes.com/GPT-6-3-Astra-Accuracy-Rises-From-8-2-to-71-7-After-Tool-Access-1787278)
@@ -165,11 +177,18 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 - [A Practical Deep Learning-Based Acoustic Side Channel Attack on Keyboards](https://arxiv.org/abs/2308.01074)。Harrison、Toreini、Mehrnezhad,2023。用手机录音识别按键。
 - [Towards a General Video-based Keystroke Inference Attack](https://www.usenix.org/conference/usenixsecurity23/presentation/yang-zhuolin)。Yang 等,USENIX Security 2023。从手部动作视频推断打字内容。
+- [HW-Spy: Handwriting Inference by Tracing Pen-Tail Movements](https://rtcl.eecs.umich.edu/rtclweb/publications/)。Huang、Shin,ACM CCS 2025。从镜头外笔尾运动推断手写内容(英文大写字母准确率 79.5%–84.2%)。
+- [WritingHacker: Audio-based Eavesdropping of Handwriting via Mobile Devices](https://dl.acm.org/doi/10.1145/2971648.2971681)。Yu、Jin、Nahrstedt,ACM UbiComp 2016。通过手机录音里的纸笔摩擦声窃听手写内容。
+- [Beware, Your Hands Reveal Your Secrets!](https://dl.acm.org/doi/10.1145/2660267.2660360)。Shukla 等,ACM CCS 2014。从移动设备输入时的手部运动学推断 PIN 码。
+- [iSpy: Automatic Reconstruction of Typed Input from Compromising Reflections](https://dl.acm.org/doi/10.1145/2046707.2046769)。Raguram 等,ACM CCS 2011。从眼镜与眼球反光中还原屏幕输入内容。
+- [Tempest in a Teapot: Compromising Reflections Revisited](https://doi.org/10.1109/SP.2009.20)。Backes 等,IEEE S&P 2009。从日常物体表面的反光中恢复文字。
 - [Side Eye](https://arxiv.org/abs/2301.10056)。Long 等,IEEE S&P 2023。从手机摄像头的图像流里恢复声音。
 - [The Visual Microphone](https://people.csail.mit.edu/mrub/VisualMic/)。Davis 等,ACM SIGGRAPH 2014。从高速视频里的物体微振动中被动还原声音。
 - [EyeQ: Exploring Corneal Reflection for Mobile Context Sensing](https://arxiv.org/abs/2611.13640)。2026。用视觉语言模型从角膜反光推断周围环境。
 - [LipNet: End-to-End Sentence-level Lipreading](https://arxiv.org/abs/1611.01599)。Assael 等,2016。端到端句级视觉读唇。
 - [VisiSploit: An Optical Covert-Channel to Leak Data through an Air-Gap](https://arxiv.org/abs/1607.03946)。Guri、Zadov、Elovici,2016。利用显示器光学信号进行气隙泄露。
+- [Listen to Your Key: Towards Acoustics-based Physical Key Inference (SpiKey)](https://dl.acm.org/doi/10.1145/3376897.3377853)。Ramesh、Ramprasad、Han,ACM HotMobile 2020。通过插钥匙时的声音推断实体钥匙齿形。
+- [My Smartphone Knows What You Print: Exploring Smartphone-based Side-channel Attacks Against 3D Printers](https://dl.acm.org/doi/10.1145/2976749.2978300)。Song 等,ACM CCS 2016。从声学与传感器侧信道还原 3D 打印模型几何形状。
 - [Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)。OpenAI 的发布文章。
 
 ## 相关列表
