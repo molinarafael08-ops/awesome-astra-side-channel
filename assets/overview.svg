@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 456" width="700" height="456" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect x="0.5" y="0.5" width="699" height="455" rx="10" fill="#FFFFFF" stroke="#E2E8F0" />
+  <text x="20" y="32" font-size="14.5" font-weight="700" fill="#0F172A">How Astra side-channel demos usually work</text>
+  <text x="20" y="51" font-size="11.5" fill="#475569">Most hits combine tool-driven signal extraction with strong language priors, not raw end-to-end perception.</text>
+  <rect x="20" y="68" width="152" height="68" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="30" y="89" font-size="11.5" font-weight="700" fill="#0F172A">1. Raw Input</text>
+  <text x="30" y="107" font-size="10.5" fill="#0F766E" font-weight="600">Video + audio stream</text>
+  <text x="30" y="123" font-size="10" fill="#475569">Pen shaft, key clicks</text>
+  <line x1="175" y1="102" x2="186" y2="102" stroke="#94A3B8" stroke-width="1.5" />
+  <polygon points="186,102 181,98.5 181,105.5" fill="#94A3B8" />
+  <rect x="189" y="68" width="152" height="68" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="199" y="89" font-size="11.5" font-weight="700" fill="#0F172A">2. Signal Extract</text>
+  <text x="199" y="107" font-size="10.5" fill="#0F766E" font-weight="600">Python + FFmpeg</text>
+  <text x="199" y="123" font-size="10" fill="#475569">Track rod, 4-12k STFT</text>
+  <line x1="344" y1="102" x2="355" y2="102" stroke="#94A3B8" stroke-width="1.5" />
+  <polygon points="355,102 350,98.5 350,105.5" fill="#94A3B8" />
+  <rect x="358" y="68" width="152" height="68" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="368" y="89" font-size="11.5" font-weight="700" fill="#0F172A">3. Search / Tools</text>
+  <text x="368" y="107" font-size="10.5" fill="#0F766E" font-weight="600">Brute-force / OSS</text>
+  <text x="368" y="123" font-size="10" fill="#475569">Re-pixelate, lip tools</text>
+  <line x1="513" y1="102" x2="524" y2="102" stroke="#94A3B8" stroke-width="1.5" />
+  <polygon points="524,102 519,98.5 519,105.5" fill="#94A3B8" />
+  <rect x="527" y="68" width="152" height="68" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="537" y="89" font-size="11.5" font-weight="700" fill="#0F172A">4. Language Prior</text>
+  <text x="537" y="107" font-size="10.5" fill="#0F766E" font-weight="600">LLM completion</text>
+  <text x="537" y="123" font-size="10" fill="#475569">Poems, short phrases</text>
+  <text x="20" y="165" font-size="13.5" font-weight="700" fill="#0F172A">Cataloged side-channel cases by category (n=64)</text>
+  <rect x="20" y="176" width="10" height="10" rx="2" fill="#0F766E" />
+  <text x="35" y="185" font-size="11" fill="#475569">Replicated / Measured</text>
+  <rect x="170" y="176" width="10" height="10" rx="2" fill="#64748B" />
+  <text x="185" y="185" font-size="11" fill="#475569">Single clip</text>
+  <rect x="260" y="176" width="10" height="10" rx="2" fill="#D97706" />
+  <text x="275" y="185" font-size="11" fill="#475569">Disputed / Miss</text>
+  <text x="20" y="219" font-size="11.5" fill="#0F172A">Handwriting and drawing</text>
+  <rect x="228" y="207" width="415" height="15" rx="3" fill="#F1F5F9" />
+  <rect x="228.0" y="207" width="44.5" height="15" rx="2" fill="#0F766E" />
+  <rect x="272.5" y="207" width="266.8" height="15" rx="2" fill="#64748B" />
+  <rect x="539.2" y="207" width="103.8" height="15" rx="2" fill="#D97706" />
+  <text x="651.0" y="219" font-size="11" font-weight="600" fill="#475569">28</text>
+  <text x="20" y="245" font-size="11.5" fill="#0F172A">Typing</text>
+  <rect x="228" y="233" width="415" height="15" rx="3" fill="#F1F5F9" />
+  <rect x="228.0" y="233" width="14.8" height="15" rx="2" fill="#0F766E" />
+  <rect x="242.8" y="233" width="59.3" height="15" rx="2" fill="#64748B" />
+  <rect x="302.1" y="233" width="88.9" height="15" rx="2" fill="#D97706" />
+  <text x="399.0" y="245" font-size="11" font-weight="600" fill="#475569">11</text>
+  <text x="20" y="271" font-size="11.5" fill="#0F172A">Phone passcode</text>
+  <rect x="228" y="259" width="415" height="15" rx="3" fill="#F1F5F9" />
+  <rect x="228.0" y="259" width="14.8" height="15" rx="2" fill="#0F766E" />
+  <text x="250.8" y="271" font-size="11" font-weight="600" fill="#475569">1</text>
+  <text x="20" y="297" font-size="11.5" fill="#0F172A">Lip reading</text>
+  <rect x="228" y="285" width="415" height="15" rx="3" fill="#F1F5F9" />
+  <rect x="228.0" y="285" width="14.8" height="15" rx="2" fill="#0F766E" />
+  <rect x="242.8" y="285" width="29.6" height="15" rx="2" fill="#64748B" />
+  <rect x="272.5" y="285" width="44.5" height="15" rx="2" fill="#D97706" />
+  <text x="324.9" y="297" font-size="11" font-weight="600" fill="#475569">6</text>
+  <text x="20" y="323" font-size="11.5" fill="#0F172A">Light, reflections and covered cameras</text>
+  <rect x="228" y="311" width="415" height="15" rx="3" fill="#F1F5F9" />
+  <rect x="228.0" y="311" width="29.6" height="15" rx="2" fill="#64748B" />
+  <rect x="257.6" y="311" width="14.8" height="15" rx="2" fill="#D97706" />
+  <text x="280.5" y="323" font-size="11" font-weight="600" fill="#475569">3</text>
+  <text x="20" y="349" font-size="11.5" fill="#0F172A">Pixelation and obscured text</text>
+  <rect x="228" y="337" width="415" height="15" rx="3" fill="#F1F5F9" />
+  <rect x="228.0" y="337" width="14.8" height="15" rx="2" fill="#64748B" />
+  <rect x="242.8" y="337" width="44.5" height="15" rx="2" fill="#D97706" />
+  <text x="295.3" y="349" font-size="11" font-weight="600" fill="#475569">4</text>
+  <text x="20" y="375" font-size="11.5" fill="#0F172A">Sound alone</text>
+  <rect x="228" y="363" width="415" height="15" rx="3" fill="#F1F5F9" />
+  <rect x="228.0" y="363" width="29.6" height="15" rx="2" fill="#0F766E" />
+  <rect x="257.6" y="363" width="74.1" height="15" rx="2" fill="#64748B" />
+  <rect x="331.8" y="363" width="14.8" height="15" rx="2" fill="#D97706" />
+  <text x="354.6" y="375" font-size="11" font-weight="600" fill="#475569">8</text>
+  <text x="20" y="401" font-size="11.5" fill="#0F172A">Cards and hidden objects</text>
+  <rect x="228" y="389" width="415" height="15" rx="3" fill="#F1F5F9" />
+  <rect x="228.0" y="389" width="14.8" height="15" rx="2" fill="#64748B" />
+  <rect x="242.8" y="389" width="29.6" height="15" rx="2" fill="#D97706" />
+  <text x="280.5" y="401" font-size="11" font-weight="600" fill="#475569">3</text>
+  <text x="20" y="442" font-size="10" fill="#94A3B8">Generated from data/cases.json (excludes 8 non-side-channel "same wave" cases). CC0 1.0.</text>
+</svg>
