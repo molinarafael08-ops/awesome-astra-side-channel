@@ -1,0 +1,55 @@
+name: Add a test / 提交一个测试
+description: A post, video or page where a model infers something it was not shown. 模型猜出了没给它看的东西。
+title: "[Test] "
+labels: ["new entry"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link / 链接
+      description: The original post, video or page. 原帖、原视频或原网页。
+      placeholder: https://x.com/...
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Who and when / 谁做的,什么时候
+      placeholder: "@handle, Dec 13"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model / 模型
+      placeholder: GPT-6.3 Astra
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: What the model got, and what was hidden / 给了模型什么,隐藏了什么
+      placeholder: A 20-second video of a hand and the top of a pen. Paper and pen tip out of frame. Sound on.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Reported result / 报告的结果
+      placeholder: Got "Hello World" with both capitals.
+    validations:
+      required: true
+  - type: textarea
+    id: replication
+    attributes:
+      label: Replication and caveats / 复现情况与存疑点
+      description: Reruns, misses, corrections, fact-checks. Leave empty if none are known. 别人重跑的结果、没猜中的、更正、事实核查,不清楚可留空。
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules / 规则
+      options:
+        - label: This links to the original and is not a re-upload. 这是原始链接,不是转存。
+          required: true
+        - label: The test is not aimed at a person who didn't agree to it. 测试没有针对未同意的人。
+          required: true
