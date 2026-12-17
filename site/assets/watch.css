@@ -80,8 +80,10 @@ html:lang(zh) .shot-text h3 { letter-spacing: 0; }
 .player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .player-open { display: inline-block; margin-top: 0.5rem; font-size: 0.875rem; font-weight: 600; }
 
-.shot-media.is-playing { overflow: visible; border: 0; background: none; }
-.shot-media.is-playing .player-open { position: absolute; right: 0; top: 100%; }
+/* On the wall the card grows by a line while it plays: the way out sits
+   under the video and pushes the title down, never over it. */
+.shot-media.is-playing { aspect-ratio: auto; overflow: visible; border: 0; background: none; }
+.shot-media.is-playing .player { text-align: end; }
 
 /* ------------------------------------------------- the link on each test */
 
