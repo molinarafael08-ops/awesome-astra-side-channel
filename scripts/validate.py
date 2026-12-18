@@ -11,6 +11,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
+LOOP_IDS = ["model", "model-code", "model-app", "standalone"]
+HOW_TO = "see CONTRIBUTING.md#model-in-the-loop"
+
 
 def github_heading_slug(text: str) -> str:
     slug = text.strip().lower()
@@ -90,6 +93,69 @@ def check_showcase(data: dict, errors: list[str]) -> None:
             errors.append(f"{path.relative_to(ROOT)} is out of date: run python3 scripts/build_showcase.py")
 
 
+def check_model_loop(data: dict, errors: list[str]) -> None:
+    """Every test says whether a new recording has to go through the model."""
+    labels = data.get("model_loop_labels", [])
+    if [label.get("id") for label in labels] != LOOP_IDS:
+        errors.append(f'"model_loop_labels" must list exactly {", ".join(LOOP_IDS)}, in that order')
+    for label in labels:
+        for key in ("label", "label_zh", "meaning", "meaning_zh"):
+            if not label.get(key):
+                errors.append(f'"model_loop_labels" entry {label.get("id")} has no {key}')
+    for case in data["cases"]:
+        cid, value = case["id"], case.get("model_loop")
+        if value is None:
+            errors.append(f"case {cid}: missing model_loop; pick one of {', '.join(LOOP_IDS)} ({HOW_TO})")
+        elif value not in LOOP_IDS:
+            errors.append(f'case {cid}: unknown model_loop "{value}"; pick one of {", ".join(LOOP_IDS)} ({HOW_TO})')
+        elif value != "model" and not (case.get("model_loop_note") and case.get("model_loop_note_zh")):
+            errors.append(
+                f'case {cid}: "{value}" needs model_loop_note and model_loop_note_zh: '
+                f"one line on what code, tool or app ({HOW_TO})"
+            )
+
+
+def loop_line(case: dict, labels: dict) -> str:
+    """The line a case page carries under its **Models:** line."""
+    line = f'- **Model in the loop:** [{labels[case["model_loop"]]["label"]}](../README.md#model-loop).'
+    note = case.get("model_loop_note")
+    return f"{line} {note}" if note else line
+
+
+def check_case_pages(data: dict, errors: list[str]) -> None:
+    """Each case page shows the same label as the data."""
+    labels = {label["id"]: label for label in data.get("model_loop_labels", [])}
+    pages = {c["id"]: c["file"] for c in data["categories"]}
+    texts: dict[str, str] = {}
+    for case in data["cases"]:
+        if case.get("model_loop") not in labels:
+            continue  # already reported by check_model_loop
+        file = pages.get(case["category"])
+        if file is None:
+            continue  # unknown category is reported elsewhere
+        if file not in texts:
+            texts[file] = (ROOT / file).read_text(encoding="utf-8")
+        entry = re.search(rf'<a id="{re.escape(case["id"])}"></a>\n(.*?)(?=\n<a id=|\Z)', texts[file], re.S)
+        if not entry:
+            errors.append(f"{file}: no entry for case {case['id']}")
+            continue
+        want = loop_line(case, labels)
+        lines = [l for l in entry.group(1).splitlines() if l.startswith("- **Model in the loop:**")]
+        if lines != [want]:
+            errors.append(
+                f"{file}#{case['id']}: the **Model in the loop:** line for this entry "
+                f"(one line, under its **Models:** line) should read ({HOW_TO}):\n    {want}"
+            )
+
+
+def check_tables(errors: list[str]) -> None:
+    """The README tables and label definitions are generated from the data."""
+    import build_tables
+
+    for path in build_tables.stale():
+        errors.append(f"{path.relative_to(ROOT)} is out of date: run python3 scripts/build_tables.py")
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -112,7 +178,11 @@ def main() -> int:
         if "vertexaisearch.cloud.google.com" in json.dumps(case):
             errors.append(f"Unresolved vertexaisearch URL in {cid}")
 
+    check_model_loop(data, errors)
+    check_case_pages(data, errors)
     check_showcase(data, errors)
+    if not errors:
+        check_tables(errors)
 
     # Check all markdown files
     md_files = [
