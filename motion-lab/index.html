@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion Lab · Visual practice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b10;color:#f4f7fa;font:15px Arial,sans-serif;--a:#5cebd8;--b:#252e39}header{border-bottom:1px solid var(--b)}nav,main{width:min(1140px,92%);margin:auto}nav,.row,button,.bar{display:flex;align-items:center;gap:10px}nav{height:74px}strong{font-size:21px;letter-spacing:-.8px}svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}nav>svg{width:34px;height:34px;color:var(--a)}.push{margin-left:auto}button,select{background:transparent;color:#b8c3cf;border:0;font:600 14px Arial;padding:10px;border-radius:8px;cursor:pointer;justify-content:center}button:hover,select:hover{background:#222b36;color:white}.primary,.primary:hover{background:var(--a);color:#07211e;padding:13px 19px}.primary:hover{filter:brightness(1.1)}main{padding:43px 0}h1{font-size:38px;letter-spacing:-1.6px;margin:0 0 9px}p,small{color:#9aa9ba;line-height:1.55;margin:0}#tabs{display:flex;margin:32px 0 20px;border-bottom:1px solid var(--b);gap:22px}#tabs button{border-radius:0;padding:13px 10px 16px;border-bottom:2px solid transparent}#tabs .on{color:var(--a);border-color:var(--a)}section{display:grid;grid-template-columns:2.2fr 1fr;gap:20px}article,aside,dialog{background:#10151d;border:1px solid var(--b);border-radius:16px;overflow:hidden;min-width:0}#screen{aspect-ratio:16/9;position:relative;background:#03090e}canvas,video{width:100%;height:100%;position:absolute;inset:0}canvas{touch-action:none}#badge,#expand{position:absolute;top:16px;right:16px;background:#071218d9;border:1px solid #30434b;border-radius:7px;color:white}#badge{left:16px;right:auto;padding:8px 10px;font:11px monospace;letter-spacing:1px;color:var(--a)}#expand{padding:7px}.controls{padding:18px 20px 13px}input{width:100%;height:5px;accent-color:var(--a);cursor:pointer;margin:0 0 13px}.bar{gap:3px}.bar button{padding:9px}#play{background:var(--a);color:#041616;border-radius:50%}time{font:12px monospace;color:#becbd8;margin-left:9px}select{background:#1c2530;padding:7px}aside{padding:23px;display:flex;flex-direction:column;gap:17px}h2{font-size:20px;letter-spacing:-.6px;margin:0}aside svg,dialog svg{color:var(--a)}aside p,dialog p{font-size:14px}textarea{resize:vertical;min-height:115px;flex:1;width:100%;background:#090e15;border:1px solid #2c3643;border-radius:10px;padding:14px;color:white;font:15px/1.5 Arial;outline-color:var(--a)}.outline{border:1px solid #34404d;color:#e0e8ee}#answer{color:var(--a);background:#132b2d}footer{margin-top:22px;font-size:13px;color:#91a1b2}dialog{color:white;width:min(440px,92%);padding:26px}dialog::backdrop{background:#000a}dialog p{margin:18px 0}[hidden]{display:none!important}#source{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:45%}#screen:fullscreen canvas{object-fit:contain}
+@media(max-width:800px){section{grid-template-columns:1fr}main{padding:25px 0}#tabs{gap:0;justify-content:space-between}#tabs button{font-size:12px;padding:12px 3px;gap:5px}h1{font-size:29px}.intro{flex-wrap:wrap}.intro button{margin:8px 0 0}.controls{padding:12px}.bar button{padding:6px}time{font-size:10px;margin:0}#badge,#expand{top:8px}#badge{left:8px}#expand{right:8px}footer{flex-wrap:wrap}#source{max-width:100%}}
+</style>
+<header><nav><i data-i="logo"></i><strong>Motion Lab</strong><button class="push" onclick="guide.showModal()"><i data-i="help"></i>How it works</button></nav></header>
+<main><div class="row intro"><div><h1>Motion workspace</h1><p>Study subtle movements and reconstruct what you see.</p></div><button class="primary push" onclick="file.click()"><i data-i="up"></i>Open video</button><input id="file" type="file" accept="video/*" hidden></div>
+<div id="tabs"><button class="on"><i data-i="lip"></i>Lip reading</button><button><i data-i="pen"></i>Handwriting</button><button><i data-i="keys"></i>Typing</button></div>
+<section><article><div id="screen"><video muted playsinline></video><canvas width="1120" height="630"></canvas><span id="badge">● DEMO CLIP</span><button id="expand" title="Fullscreen"><i data-i="expand"></i></button></div>
+<div class="controls"><input aria-label="Seek" type="range" min="0" max="6000" value="0" id="seek"><div class="bar"><button id="play" title="Play"></button><button title="Back 1/30 second" onclick="jump(t-1/30)"><i data-i="prev"></i></button><button title="Forward 1/30 second" onclick="jump(t+1/30)"><i data-i="next"></i></button><time></time><select aria-label="Playback speed" class="push"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><button id="repeat" title="Loop"><i data-i="loop"></i></button></div></div></article>
+<aside><div class="row"><i data-i="note"></i><h2>Reconstruction</h2></div><p id="hint"></p><div class="row" id="tools" hidden><button class="outline" id="trace">Trace tip</button><button id="clear">Clear lines</button></div><textarea aria-label="Reconstruction" placeholder="Type what you see…"></textarea><div class="row"><small id="count"></small><button class="push" id="copy"><i data-i="copy"></i>Copy</button></div><button id="answer"></button></aside></section>
+<footer class="row"><i data-i="lock"></i>Videos stay on your device. Use footage you have permission to study.<span class="push" id="source"></span><button hidden id="reset">Return to demo</button></footer></main>
+<dialog id="guide"><h2>How it works</h2><p>Pick a practice clip and press play. Use the arrows to move in 1/30-second steps. Slow down or loop a tricky section, then compare your guess with the scripted answer.</p><p>Open a local video for silent review. In Handwriting, enable Trace tip and drag along the pencil’s path. Lift between strokes.</p><p>You interpret the movements yourself. Several sounds can look identical. Hidden strokes and keys can be impossible to identify. Avoid private messages, passwords and PINs.</p><p>Copy your notes before closing this page or changing videos. Nothing is saved.</p><button class="primary" onclick="guide.close()">Got it</button></dialog>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),v=$('video'),notes=$('textarea'),speed=$('select'),panel=$('#screen')
+const icons={logo:'M2 10v4m5-9v14m5-17v20m5-16v12m5-8v4',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3l-1 2m0 3h.01',lip:'M2 12Q9 5 12 8Q15 5 22 12Q12 24 2 12M2 12Q12 14 22 12',pen:'M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4',keys:'M2 5h20v14H2zM6 9h.1m4 0h.1m4 0h.1m4 0h.1M6 12h.1m4 0h.1m4 0h.1m4 0h.1M8 16h8',up:'M12 16V3m-5 5 5-5 5 5M3 15v6h18v-6',expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',play:'M6 3v18l14-9z',pause:'M8 4v16m8-16v16',prev:'M5 5v14M19 5v14L8 12z',next:'M19 5v14M5 5v14l11-7z',loop:'M3 11V6h17l-3-3m3 10v5H3l3 3',note:'M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3',copy:'M8 8h12v13H8zM4 16V3h12',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3'}
+function icon(k){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'}
+document.querySelectorAll('i').forEach(e=>e.outerHTML=icon(e.dataset.i))
+let mode=0,t=0,d=6,playing=false,loop=false,url='',draft=['','',''],lines=[],drawing=false,tracing=false,shown=false,last=0
+const mint='#60f8dd',answers=['Mama','HI','print()']
+function face(){
+let a=Math.pow(Math.sin(Math.PI*t/3),4),w=183-21*a
+for(let j=-90;j<73;j++){
+let y=j*5
+for(let i=-95;i<=95;i++){
+let x=i*4.7,u=x/w,b=Math.abs(u),q=Math.max(0,1-u*u),r=Math.abs(x)/400
+let nose=Math.exp(-((y+187)**2)/4500),z=90*nose*Math.exp(-x*x/8800),lip=q*(y<0?54+22*Math.sin(b*5):74),h=q*(12+53*a)
+let Y=y*(1-.33*r*r)+z+18*q*Math.cos(5*u)*Math.exp(-y*y/4500)-40*r*r
+let glow=.16+.46*Math.exp(-r*r*3)+z/160-.48*Math.exp(-((y+144)**2)/600-x*x/6500)
+if(b<1){Y+=Math.sign(y||1)*h*Math.exp(-Math.abs(y)/115);if(Math.abs(y)<lip){glow=1.05+.55*Math.cos(y/15);Y+=y*.14}else glow-=.23*Math.exp(-(Math.abs(y)-lip)/26)}
+if(j===0&&q)continue
+let alpha=Math.max(0,glow*(1-r**4)*Math.min(1,(y+450)/200,(365-y)/155))
+g.fillStyle=glow>1?'#79ffea':'#38bad2';g.globalAlpha=Math.min(1,alpha);let s=glow>1?3:2
+g.fillRect(560+x+Math.sin(j*.1)*2,358+Y,s,s)
+}}
+g.globalAlpha=1;g.strokeStyle=mint;g.lineWidth=2
+for(let x of [-1,1])for(let y of [-1,1]){g.beginPath();g.moveTo(560+x*216,350+y*144);g.lineTo(560+x*250,350+y*144);g.lineTo(560+x*250,350+y*110);g.stroke()}
+}
+const strokes=[[370,180,370,470],[520,180,520,470],[370,325,520,325],[630,180,770,180],[700,180,700,470],[630,470,770,470]]
+function pen(){
+let k=Math.max(0,Math.min(5,Math.floor(t))),[x,y,X,Y]=strokes[k],p=Math.min(1,(t-k)*1.25)
+x+=(X-x)*p;y+=(Y-y)*p
+if(p===1&&k<5){x+=(strokes[k+1][0]-x)*(t-k-.8)*5;y+=(strokes[k+1][1]-y)*(t-k-.8)*5}
+g.save();g.translate(x,y);g.rotate(.65);g.globalAlpha=p===1?.4:1
+g.fillStyle='#ffe2af';g.beginPath();g.moveTo(0,0);g.lineTo(-25,-75);g.lineTo(25,-75);g.fill()
+g.fillStyle=mint;g.fillRect(-25,-435,50,360);g.fillStyle='#189995';g.fillRect(6,-435,19,360);g.fillStyle='#ff9387';g.fillRect(-25,-485,50,50);g.restore()
+}
+function keys(){
+let k=Math.min(6,Math.floor(t*7/6)),p=t*7/6-k,pts={}
+g.textAlign='center';g.font='26px monospace'
+;['1234567890','qwertyuiop','asdfghjkl','zxcvbnm'].forEach((row,j)=>[...row].forEach((l,i)=>{
+let x=560+(i-(row.length-1)/2)*89,y=133+j*89;pts[l]=[x,y]
+g.fillStyle='#183340';g.beginPath();g.roundRect(x-39,y-39,78,78,10);g.fill();g.fillStyle='#b5d4de';g.fillText(l==='9'?'9 (':l==='0'?'0 )':l,x,y+9)
+}))
+let seq='print90',[x,y]=pts[seq[k]],[X,Y]=pts[seq[Math.min(6,k+1)]],f=Math.max(0,(p-.6)*2.5)
+x+=(X-x)*f;y+=(Y-y)*f
+g.fillStyle=mint;g.globalAlpha=.65;g.beginPath();g.roundRect(x-32,y-30,64,550,32);g.fill();g.globalAlpha=1;g.fillStyle='white';g.fillText(k>4?'Shift held':'',220,530)
+}
+function draw(){
+g.clearRect(0,0,1120,630)
+if(!url){
+let bg=g.createRadialGradient(560,320,20,560,320,600);bg.addColorStop(0,'#092531');bg.addColorStop(1,'#03090e');g.fillStyle=bg;g.fillRect(0,0,1120,630)
+g.fillStyle='#76c6d411';for(let i=0;i<1120;i+=56){g.fillRect(i,0,1,630);g.fillRect(0,i,1120,1)}
+;[face,pen,keys][mode]()
+}
+if(mode===1){g.strokeStyle='#ffbc60';g.lineWidth=6;g.lineCap='round';for(let line of lines){g.beginPath();line.forEach(([x,y])=>g.lineTo(x,y));g.stroke()}}
+seek.value=t*1000;$('time').textContent=fmt(t)+' / '+fmt(d)
+}
+function fmt(n){return [Math.floor(n/60),Math.floor(n%60)].map(x=>String(x).padStart(2,'0')).join(':')}
+function pause(){playing=false;v.pause();play.innerHTML=icon('play');play.title='Play'}
+function jump(n){pause();t=Math.max(0,Math.min(d,n));if(url&&v.readyState)v.currentTime=t;draw()}
+function tick(now){
+if(!playing)return
+t=url?v.currentTime:t+Math.max(0,now-last)*speed.value/1000;last=now
+if(t>=d||v.ended&&url){if(loop){t=0;if(url){v.currentTime=0;v.play()}}else{t=d;pause()}}
+draw();if(playing)requestAnimationFrame(tick)
+}
+play.onclick=()=>{if(playing)return pause();if(t>=d)jump(0);if(url)v.play().catch(e=>{if(e.name!=='AbortError')pause()});playing=true;play.title='Pause';play.innerHTML=icon('pause');last=performance.now();requestAnimationFrame(tick)}
+speed.onchange=()=>v.playbackRate=+speed.value
+seek.oninput=()=>jump(seek.value/1000)
+repeat.onclick=()=>{loop=!loop;repeat.style.color=loop?mint:'';repeat.setAttribute('aria-pressed',loop)}
+expand.onclick=()=>document.fullscreenElement?document.exitFullscreen():panel.requestFullscreen()
+panel.ondblclick=e=>{if(e.target===c&&!tracing)play.click()}
+function update(){count.textContent=notes.value.length+' characters';draft[mode]=notes.value}
+notes.oninput=update
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(notes.value);copy.textContent='Copied'}catch{notes.select();copy.textContent='Text selected'}setTimeout(()=>copy.innerHTML=icon('copy')+'Copy',1500)}
+function reveal(){answer.textContent=shown?'Answer · '+answers[mode]:'Reveal demo answer'}
+answer.onclick=()=>{shown=!shown;reveal()}
+function toggleTrace(){tracing=!tracing;trace.textContent=tracing?'Stop tracing':'Trace tip';c.style.cursor=tracing?'crosshair':''}
+trace.onclick=toggleTrace
+$('#clear').onclick=()=>{lines=[];draw()}
+function point(e){let r=c.getBoundingClientRect(),s=Math.min(r.width/1120,r.height/630);lines.at(-1).push([(e.clientX-r.left-r.width/2)/s+560,(e.clientY-r.top-r.height/2)/s+315]);draw()}
+c.onpointerdown=e=>{if(tracing){c.setPointerCapture(e.pointerId);drawing=true;lines.push([]);point(e)}}
+c.onpointermove=e=>{if(drawing)point(e)}
+c.onlostpointercapture=()=>drawing=false
+function selectMode(i){
+mode=i;shown=false;reveal();if(tracing)toggleTrace()
+Array.from(tabs.children).forEach((b,j)=>b.classList.toggle('on',i===j))
+hint.textContent=['Watch the lips open and close. Which words fit the shapes you see?','Follow the pencil tip. Drag to trace each stroke, lifting between lines.','Watch where the finger lands. Record the letters and symbols in order.'][i]
+notes.value=draft[i];update();tools.hidden=i!==1;answer.hidden=!!url;reset.hidden=!url;badge.textContent=url?'● LOCAL VIDEO':'● DEMO CLIP';seek.max=d*1000;jump(0)
+}
+Array.from(tabs.children).forEach((b,i)=>b.onclick=()=>selectMode(i))
+function unload(){pause();if(url)URL.revokeObjectURL(url);url='';v.removeAttribute('src');v.load();lines=[];draft=['','',''];source.textContent='';d=6;play.disabled=false;selectMode(mode)}
+reset.onclick=unload
+file.onchange=()=>{let f=file.files[0];if(!f)return;unload();url=URL.createObjectURL(f);source.textContent=f.name;play.disabled=true;v.src=url;file.value='';selectMode(mode)}
+v.onloadedmetadata=()=>{if(!url)return;if(!Number.isFinite(v.duration)||!v.videoWidth)return fail();d=v.duration;v.playbackRate=+speed.value;play.disabled=false;selectMode(mode)}
+function fail(){if(url){unload();alert('Cannot read this clip. Try an MP4 or WebM video.')}}
+v.onerror=fail
+selectMode(0)
+</script></html>
