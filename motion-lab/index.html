@@ -6,20 +6,36 @@
 @media(max-width:800px){section{grid-template-columns:1fr}main{padding:25px 0}#tabs{gap:0;justify-content:space-between}#tabs button{font-size:12px;padding:12px 3px;gap:5px}h1{font-size:29px}.intro{flex-wrap:wrap}.intro button{margin:8px 0 0}.controls{padding:12px}.bar button{padding:6px}time{font-size:10px;margin:0}#badge,#expand{top:8px}#badge{left:8px}#expand{right:8px}footer{flex-wrap:wrap}#source{max-width:100%}}
 </style>
 <header><nav><i data-i="logo"></i><strong>Motion Lab</strong><button class="push" onclick="guide.showModal()"><i data-i="help"></i>How it works</button></nav></header>
-<main><div class="row intro"><div><h1>Motion workspace</h1><p>Study subtle movements and reconstruct what you see.</p></div><button class="primary push" onclick="file.click()"><i data-i="up"></i>Open video</button><input id="file" type="file" accept="video/*" hidden></div>
+<main><div class="row intro"><div><h1>Motion workspace</h1><p>Study movement, review captions and reconstruct what you see.</p></div><button class="primary push" onclick="file.click()"><i data-i="up"></i>Open video</button><input id="file" type="file" accept="video/*" hidden></div>
 <div id="tabs"><button class="on"><i data-i="lip"></i>Lip reading</button><button><i data-i="pen"></i>Handwriting</button><button><i data-i="keys"></i>Typing</button></div>
-<section><article><div id="screen"><video muted playsinline></video><canvas width="1120" height="630"></canvas><span id="badge">● DEMO CLIP</span><button id="expand" title="Fullscreen"><i data-i="expand"></i></button></div>
-<div class="controls"><input aria-label="Seek" type="range" min="0" max="6000" value="0" id="seek"><div class="bar"><button id="play" title="Play"></button><button title="Back 1/30 second" onclick="jump(t-1/30)"><i data-i="prev"></i></button><button title="Forward 1/30 second" onclick="jump(t+1/30)"><i data-i="next"></i></button><time></time><select aria-label="Playback speed" class="push"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><button id="repeat" title="Loop"><i data-i="loop"></i></button></div></div></article>
+<section><style>
+#desk{grid-row:1;grid-column:1;gap:12px;padding:18px;background:#101624}
+section:has(#desk:not([hidden])){grid-template-columns:1fr 2.25fr}
+#desk~aside{grid-column:1/-1}
+#desk[hidden]~aside{grid-column:auto}
+#desk canvas{position:static;display:block;border-radius:7px;background:#070d17;touch-action:auto}
+#zoom{aspect-ratio:2;height:auto!important;filter:grayscale(.85)}
+#history{height:auto!important}#graph{height:49px!important}
+.label{font:11px monospace;letter-spacing:1px;color:#9faed4}
+#status{color:var(--a);font:11px monospace}#captions{padding:15px 20px;background:#121926;border-bottom:1px solid var(--b)}
+#words{margin-top:10px;font:600 20px/1.6 monospace;min-height:32px}
+mark{background:#a3f9d6;color:#091821;border-radius:4px;padding:3px}
+#desk button{width:100%}
+@media(max-width:800px){section:has(#desk:not([hidden])){grid-template-columns:1fr}#desk{grid-row:2}#words{font-size:16px}}
+</style>
+<aside id="desk"><div class="row label">ISOLATION<span class="push" id="status">DEMO</span></div><h2>Mouth detail</h2><canvas id="zoom" width="320" height="160"></canvas><canvas id="history" width="320" height="52"></canvas><div class="label">LIP MOTION · FRAME CHANGE</div><canvas id="graph" width="320" height="50"></canvas><p id="tip"></p><button id="loadsub" class="outline" onclick="subs.click()">Load subtitles</button><input hidden id="subs" type="file" accept=".srt,.vtt"></aside>
+<article><div id="screen"><video muted playsinline></video><canvas width="1120" height="630"></canvas><span id="badge">● DEMO CLIP</span><button id="expand" title="Fullscreen"><i data-i="expand"></i></button></div>
+<div id="captions"><div class="label" id="sublabel"></div><div id="words"></div></div><div class="controls"><input aria-label="Seek" type="range" min="0" max="6000" value="0" id="seek"><div class="bar"><button id="play" title="Play"></button><button title="Back 1/30 second" onclick="jump(t-1/30)"><i data-i="prev"></i></button><button title="Forward 1/30 second" onclick="jump(t+1/30)"><i data-i="next"></i></button><time></time><select aria-label="Playback speed" class="push"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><button id="repeat" title="Loop"><i data-i="loop"></i></button></div></div></article>
 <aside><div class="row"><i data-i="note"></i><h2>Reconstruction</h2></div><p id="hint"></p><div class="row" id="tools" hidden><button class="outline" id="trace">Trace tip</button><button id="clear">Clear lines</button></div><textarea aria-label="Reconstruction" placeholder="Type what you see…"></textarea><div class="row"><small id="count"></small><button class="push" id="copy"><i data-i="copy"></i>Copy</button></div><button id="answer"></button></aside></section>
 <footer class="row"><i data-i="lock"></i>Videos stay on your device. Use footage you have permission to study.<span class="push" id="source"></span><button hidden id="reset">Return to demo</button></footer></main>
-<dialog id="guide"><h2>How it works</h2><p>Pick a practice clip and press play. Use the arrows to move in 1/30-second steps. Slow down or loop a tricky section, then compare your guess with the scripted answer.</p><p>Open a local video for silent review. In Handwriting, enable Trace tip and drag along the pencil’s path. Lift between strokes.</p><p>You interpret the movements yourself. Several sounds can look identical. Hidden strokes and keys can be impossible to identify. Avoid private messages, passwords and PINs.</p><p>Copy your notes before closing this page or changing videos. Nothing is saved.</p><button class="primary" onclick="guide.close()">Got it</button></dialog>
+<dialog id="guide"><h2>How it works</h2><p>Pick a practice clip and press play. Use the arrows to move in 1/30-second steps. Slow down or loop a tricky section, then compare your guess with the scripted answer.</p><p>Open a local video for silent review. In Handwriting, enable Trace tip and drag along the pencil’s path. Lift between strokes.</p><p>Tap a mouth to start tracking. The graph shows pixel changes, including camera motion. Load subtitles to highlight words evenly across each cue. There is no automatic speech recognition. Several sounds can look identical. Hidden strokes and keys can be impossible to identify. Avoid private messages, passwords and PINs.</p><p>Copy your notes before closing this page or changing videos. Nothing is saved.</p><button class="primary" onclick="guide.close()">Got it</button></dialog>
 <script>
-const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),v=$('video'),notes=$('textarea'),speed=$('select'),panel=$('#screen')
+const $=s=>document.querySelector(s),c=$('#screen canvas'),g=c.getContext('2d'),v=$('video'),notes=$('textarea'),speed=$('select'),panel=$('#screen')
 const icons={logo:'M2 10v4m5-9v14m5-17v20m5-16v12m5-8v4',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3l-1 2m0 3h.01',lip:'M2 12Q9 5 12 8Q15 5 22 12Q12 24 2 12M2 12Q12 14 22 12',pen:'M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4',keys:'M2 5h20v14H2zM6 9h.1m4 0h.1m4 0h.1m4 0h.1M6 12h.1m4 0h.1m4 0h.1m4 0h.1M8 16h8',up:'M12 16V3m-5 5 5-5 5 5M3 15v6h18v-6',expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',play:'M6 3v18l14-9z',pause:'M8 4v16m8-16v16',prev:'M5 5v14M19 5v14L8 12z',next:'M19 5v14M5 5v14l11-7z',loop:'M3 11V6h17l-3-3m3 10v5H3l3 3',note:'M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3',copy:'M8 8h12v13H8zM4 16V3h12',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3'}
 function icon(k){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'}
 document.querySelectorAll('i').forEach(e=>e.outerHTML=icon(e.dataset.i))
 let mode=0,t=0,d=6,playing=false,loop=false,url='',draft=['','',''],lines=[],drawing=false,tracing=false,shown=false,last=0
-const mint='#60f8dd',answers=['Mama','HI','print()']
+const mint='#60f8dd',answers=['Bye bye','HI','print()']
 function face(){
 let a=Math.pow(Math.sin(Math.PI*t/3),4),w=183-21*a
 for(let j=-90;j<73;j++){
@@ -58,6 +74,98 @@ let seq='print90',[x,y]=pts[seq[k]],[X,Y]=pts[seq[Math.min(6,k+1)]],f=Math.max(0
 x+=(X-x)*f;y+=(Y-y)*f
 g.fillStyle=mint;g.globalAlpha=.65;g.beginPath();g.roundRect(x-32,y-30,64,550,32);g.fill();g.globalAlpha=1;g.fillStyle='white';g.fillText(k>4?'Shift held':'',220,530)
 }
+const z=zoom.getContext('2d',{willReadFrequently:true}),hist=$('#history').getContext('2d'),chart=graph.getContext('2d'),sample=document.createElement('canvas')
+sample.width=280;sample.height=158
+const scan=sample.getContext('2d',{willReadFrequently:true})
+let target=null,previous=null,stamp=-1,levels=[],cues=[],template=null
+function wipe(){
+ previous=template=null;stamp=-1;levels=[]
+ for(let ctx of [z,hist,chart])ctx.clearRect(0,0,320,160)
+}
+function setupDesk(){
+ desk.hidden=captions.hidden=mode!==0
+ loadsub.hidden=!url
+ if(!url)cues=[]
+ target=null;wipe()
+ tip.textContent=url?'Tap a mouth in the video to track it. Tap again if the box drifts.':'Open a video and tap a mouth to follow it. Load SRT or VTT captions for word highlighting.'
+}
+function seconds(s){return s.replace(',','.').split(':').reduce((a,b)=>a*60+Number(b),0)}
+subs.onchange=async()=>{
+ let f=subs.files[0],clip=url
+ if(!f)return
+ let raw=await f.text();subs.value=''
+ if(url!==clip)return
+ let parsed=[]
+ for(let block of raw.replaceAll('\r','').split(/\n\s*\n/)){
+ let m=block.match(/([\d:.,]+)\s*-->\s*([\d:.,]+)[^\n]*\n([\s\S]+)/)
+ if(m&&seconds(m[2])>seconds(m[1]))parsed.push([seconds(m[1]),seconds(m[2]),m[3].replace(/<[^>]*>/g,'').trim()])
+ }
+ if(!parsed.length)return alert('No timed captions found. Choose an SRT or VTT file.')
+ cues=parsed;draw()
+}
+function subtitles(){
+ let cue=url?cues.find(([a,b])=>a<=t&&t<b):[0,6,'Bye bye']
+ sublabel.textContent=!url?'SCRIPTED DEMO':cues.length?'IMPORTED CAPTIONS · ESTIMATED WORD TIMING':'NO SUBTITLES LOADED'
+ words.replaceChildren()
+ if(!cue){words.textContent=cues.length?'…':'Load SRT or VTT to show captions';return}
+ let [a,b,line]=cue,list=line.split(/\s+/),index=Math.min(list.length-1,Math.floor((t-a)*list.length/(b-a)))
+ list.forEach((w,i)=>{let el=document.createElement(i===index?'mark':'span');el.textContent=w;words.append(el,' ')})
+}
+function frameBox(){
+ let scale=Math.min(280/v.videoWidth,157.5/v.videoHeight),w=v.videoWidth*scale,h=v.videoHeight*scale
+ return [(280-w)/2,(157.5-h)/2,w,h]
+}
+c.addEventListener('pointerdown',e=>{
+ if(mode||!url||v.readyState<2)return
+ let r=c.getBoundingClientRect(),s=Math.min(r.width/280,r.height/157.5),x=(e.clientX-r.left-r.width/2)/s+140,y=(e.clientY-r.top-r.height/2)/s+78.75
+ let [l,u,w,h]=frameBox()
+ if(x<l||x>l+w||y<u||y>u+h)return
+ target=[Math.round(x),Math.round(y)];wipe();draw()
+})
+function detail(){
+ if(mode)return
+ subtitles()
+ $('#status').textContent=!url?'DEMO':target?'TRACKING':'TAP MOUTH'
+ if(url&&(!target||v.readyState<2))return
+ let fresh=Math.abs(t-stamp)>.075
+ if(url){
+ let [l,u,w,h]=frameBox(),[x,y]=target,R=Math.max(12,Math.round(Math.min(w,h)*.18))
+ if(fresh){
+ scan.clearRect(0,0,280,158);scan.drawImage(v,l,u,w,h)
+ let pixels=scan.getImageData(0,0,280,158).data
+ function patch(X,Y,compare){
+ let values=[],err=0
+ for(let j=-6;j<=6;j+=2)for(let i=-12;i<=12;i+=2){
+ let value=pixels[4*((Y+j)*280+X+i)+1]||0
+ if(compare)err+=Math.abs(value-template[values.length])
+ values.push(value)
+ }
+ return compare?err:values
+ }
+ if(template&&playing){
+ let best=Infinity
+ for(let j=-7;j<=7;j++)for(let i=-8;i<=8;i++){
+ if(x+i<l||x+i>=l+w||y+j<u||y+j>=u+h)continue
+ let cost=patch(x+i,y+j,true)+2*(i*i+j*j)
+ if(cost<best){best=cost;target=[x+i,y+j]}
+ }
+ }
+ ;[x,y]=target;template=patch(x,y,false)
+ z.clearRect(0,0,320,160);z.drawImage(v,(x-R-l)*v.videoWidth/w,(y-R/2-u)*v.videoHeight/h,2*R*v.videoWidth/w,R*v.videoHeight/h,0,0,320,160)
+ }
+ g.strokeStyle=mint;g.lineWidth=2;g.strokeRect((x-R)*4,(y-R/2)*4,R*8,R*4)
+ }else if(fresh)z.drawImage(c,280,218,560,280,0,0,320,160)
+ if(!fresh)return
+ stamp=t
+ let data=z.getImageData(0,0,320,160).data,delta=0
+ if(previous)for(let i=1;i<data.length;i+=32)delta+=Math.abs(previous[i]-data[i])
+ previous=data;levels.push(Math.min(23,delta/3500));if(levels.length>64)levels.shift()
+ chart.clearRect(0,0,320,50);chart.fillStyle='#88b6fa'
+ levels.forEach((n,i)=>chart.fillRect(316-(levels.length-i-1)*5,24-n,3,2*n+2))
+ hist.drawImage(hist.canvas,108,0,212,52,0,0,212,52);hist.drawImage(zoom,216,0,104,52)
+}
+v.onseeked=()=>{if(url&&!playing){wipe();draw()}}
+
 function draw(){
 g.clearRect(0,0,1120,630)
 if(!url){
@@ -66,7 +174,7 @@ g.fillStyle='#76c6d411';for(let i=0;i<1120;i+=56){g.fillRect(i,0,1,630);g.fillRe
 ;[face,pen,keys][mode]()
 }
 if(mode===1){g.strokeStyle='#ffbc60';g.lineWidth=6;g.lineCap='round';for(let line of lines){g.beginPath();line.forEach(([x,y])=>g.lineTo(x,y));g.stroke()}}
-seek.value=t*1000;$('time').textContent=fmt(t)+' / '+fmt(d)
+detail();seek.value=t*1000;$('time').textContent=fmt(t)+' / '+fmt(d)
 }
 function fmt(n){return [Math.floor(n/60),Math.floor(n%60)].map(x=>String(x).padStart(2,'0')).join(':')}
 function pause(){playing=false;v.pause();play.innerHTML=icon('play');play.title='Play'}
@@ -96,7 +204,7 @@ c.onpointerdown=e=>{if(tracing){c.setPointerCapture(e.pointerId);drawing=true;li
 c.onpointermove=e=>{if(drawing)point(e)}
 c.onlostpointercapture=()=>drawing=false
 function selectMode(i){
-mode=i;shown=false;reveal();if(tracing)toggleTrace()
+mode=i;setupDesk();shown=false;reveal();if(tracing)toggleTrace()
 Array.from(tabs.children).forEach((b,j)=>b.classList.toggle('on',i===j))
 hint.textContent=['Watch the lips open and close. Which words fit the shapes you see?','Follow the pencil tip. Drag to trace each stroke, lifting between lines.','Watch where the finger lands. Record the letters and symbols in order.'][i]
 notes.value=draft[i];update();tools.hidden=i!==1;answer.hidden=!!url;reset.hidden=!url;badge.textContent=url?'● LOCAL VIDEO':'● DEMO CLIP';seek.max=d*1000;jump(0)
